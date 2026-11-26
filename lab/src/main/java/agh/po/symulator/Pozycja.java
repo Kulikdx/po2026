@@ -1,15 +1,19 @@
 package agh.po.symulator;
 
 public class Pozycja {
-    double x; // współrzędna X
-    double y; // współrzedna y
+    int x;
+    int y;
 
-    void akualizujPozycję(double deltaX, double deltaY){
+    public Pozycja(int x, int y){
+        this.x = x;
+        this.y = y;
+    }
+
+
+    void akualizujPozycję(int deltaX, int deltaY){
         x = x + deltaX;
         y = y + deltaY;
     }
 
-    String getPozycja() {
-        return "";
-    }
+
 }

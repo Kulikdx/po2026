@@ -8,6 +8,7 @@ public class Samochód {
 
     Silnik silnik;
     SkrzyniaBiegów skrzynia;
+    Sprzęgło sprzęgło;
 
     public void włącz(){
         silnik.uruchom();
@@ -25,17 +26,24 @@ public class Samochód {
 
     }
     public void getAktPrędkość(){
+        int prędkość = 2 * silnik.obroty * skrzynia.aktualnyBieg;
 
     }
     public void getAktPozycja(){
 
     }
 
-    public Samochód(String )
+    public Samochód(String nrRejest, Silnik silnik, SkrzyniaBiegów skrzynia, Sprzęgło sprzęgło){
+        this.nrRejest = nrRejest;
+        this.silnik = silnik;
+        this.skrzynia = skrzynia;
+        this.sprzęgło = sprzęgło;
+    }
 
     public static void main(String[] args){
-        Samochód auto = new Samochód();
+        Samochód auto = new Samochód("TK4327", new Silnik(2000), new SkrzyniaBiegów(6),new Sprzęgło());
         auto.włącz();
+        auto.sprzęgło.wciśnij();
         auto.skrzynia.zwiększBieg();
 
     }
