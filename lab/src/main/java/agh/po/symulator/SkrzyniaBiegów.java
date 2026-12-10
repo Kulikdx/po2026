@@ -1,26 +1,32 @@
 package agh.po.symulator;
 
-public class SkrzyniaBiegów {
+public class SkrzyniaBiegów extends Komponent {
     int aktualnyBieg;
     int ilośćBiegów;
 
-    Sprzęgło sprzęgło = new Sprzęgło();
+    Sprzęgło sprzęgło;
 
-    public SkrzyniaBiegów(int ilośćBiegów){
+    public SkrzyniaBiegów(String nazwa, int waga, int cena, int ilośćBiegów, Sprzęgło sprzęgło){
+        super(nazwa, waga, cena);
         this.ilośćBiegów = ilośćBiegów;
+        this.sprzęgło = sprzęgło;
     }
 
-    public void zwiększBieg(){
-        if (aktualnyBieg<ilośćBiegów && sprzęgło.stanSprzęgła==true){
+    public void zwiększBieg() throws Exception {
+        if (sprzęgło.stanSprzęgła == false){
+            throw new Exception("Nie mozna zmienic biegu bez sprzegla");
+        }
+        if (aktualnyBieg < ilośćBiegów){
             aktualnyBieg = aktualnyBieg + 1;
         }
-        else return;
     }
 
-    public void zmniejszBieg(){
-        if(aktualnyBieg>0 && sprzęgło.stanSprzęgła==true){
+    public void zmniejszBieg() throws Exception {
+        if (sprzęgło.stanSprzęgła == false){
+            throw new Exception("Nie mozna zmienic biegu bez sprzegla");
+        }
+        if (aktualnyBieg > 0){
             aktualnyBieg = aktualnyBieg - 1;
         }
-        else return;
     }
 }

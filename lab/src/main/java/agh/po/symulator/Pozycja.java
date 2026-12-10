@@ -1,19 +1,38 @@
 package agh.po.symulator;
 
 public class Pozycja {
-    int x;
-    int y;
+    double x;
+    double y;
 
-    public Pozycja(int x, int y){
+    public Pozycja(double x, double y){
         this.x = x;
         this.y = y;
     }
 
 
-    void akualizujPozycję(int deltaX, int deltaY){
+    void aktualizujPozycję(double deltaX, double deltaY){
         x = x + deltaX;
         y = y + deltaY;
     }
 
+    public void przemiesc(double dt, double v, Pozycja cel){
+        double dx = cel.x - x;
+        double dy = cel.y - y;
+        double odległość = Math.sqrt(dx * dx + dy * dy);
+        double krok = v * dt;
 
+        // jak krok jest dluzszy niz to co zostalo to stajemy w celu
+        if (odległość == 0 || krok >= odległość){
+            x = cel.x;
+            y = cel.y;
+        }
+        else {
+            x = x + dx / odległość * krok;
+            y = y + dy / odległość * krok;
+        }
+    }
+
+    public String getPozycja(){
+        return "(" + x + ", " + y + ")";
+    }
 }

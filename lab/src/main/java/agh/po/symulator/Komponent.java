@@ -5,7 +5,7 @@ public class Komponent {
     int waga;
     int cena;
 
-    public void Pozycja(String nazwa, int waga, int cena){
+    public Komponent(String nazwa, int waga, int cena){
         this.nazwa = nazwa;
         this.waga = waga;
         this.cena = cena;
