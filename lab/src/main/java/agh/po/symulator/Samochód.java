@@ -34,7 +34,7 @@ public class Samochód {
         return pozycja;
     }
 
-    public Samochód(String model, String nrRejest, Silnik silnik, SkrzyniaBiegów skrzynia, Sprzęgło sprzęgło){
+    public Samochód(String model, String nrRejest, Silnik silnik){
         this.model = model;
         this.nrRejest = nrRejest;
         this.silnik = silnik;
@@ -45,7 +45,8 @@ public class Samochód {
     public static void main(String[] args){
         Sprzęgło sprzęgło = new Sprzęgło("Sachs", 5, 300);
         SkrzyniaBiegów skrzynia = new SkrzyniaBiegów("ZF", 40, 2000, 6, sprzęgło);
-        Samochód auto = new Samochód("Fiat", "TK4327", new Silnik("1.2", 120, 5000, 2000), skrzynia, sprzęgło);
+        Silnik silnik = new Silnik("1.2", 120, 5000, 2000);
+        Samochód auto = new Samochód("Fiat", "TK4327", silnik);
         auto.włącz();
 
         try {

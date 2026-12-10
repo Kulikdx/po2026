@@ -29,4 +29,8 @@ public class SkrzyniaBiegów extends Komponent {
             aktualnyBieg = aktualnyBieg - 1;
         }
     }
+
+    public int getBieg(){
+        return aktualnyBieg;
+    }
 }

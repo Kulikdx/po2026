@@ -7,11 +7,11 @@ public class Sprzęgło extends Komponent {
         super(nazwa, waga, cena);
     }
 
-    void wciśnij(){
+    public void wciśnij(){
         stanSprzęgła = true;
     }
 
-    void zwolnij(){
+    public void zwolnij(){
         stanSprzęgła = false;
     }
 }
