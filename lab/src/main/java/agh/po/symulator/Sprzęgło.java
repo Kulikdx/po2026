@@ -14,4 +14,8 @@ public class Sprzęgło extends Komponent {
     public void zwolnij(){
         stanSprzęgła = false;
     }
+
+    public boolean isWciśnięte(){
+        return stanSprzęgła;
+    }
 }

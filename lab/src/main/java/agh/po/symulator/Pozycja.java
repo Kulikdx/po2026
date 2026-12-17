@@ -21,7 +21,6 @@ public class Pozycja {
         double odległość = Math.sqrt(dx * dx + dy * dy);
         double krok = v * dt;
 
-        // jak krok jest dluzszy niz to co zostalo to stajemy w celu
         if (odległość == 0 || krok >= odległość){
             x = cel.x;
             y = cel.y;
@@ -30,6 +29,18 @@ public class Pozycja {
             x = x + dx / odległość * krok;
             y = y + dy / odległość * krok;
         }
+    }
+
+    public double getX(){
+        return x;
+    }
+
+    public double getY(){
+        return y;
+    }
+
+    public boolean rowna(Pozycja inna){
+        return Math.abs(x - inna.x) < 0.01 && Math.abs(y - inna.y) < 0.01;
     }
 
     public String getPozycja(){
