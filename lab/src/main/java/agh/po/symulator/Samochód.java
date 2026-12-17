@@ -42,6 +42,7 @@ public class Samochód extends Thread {
         silnik.zwiększObroty();
         notifyListeners();
     }
+
     public void ujmijGazu(){
         silnik.zmniejszObroty();
         notifyListeners();
